@@ -1,96 +1,71 @@
-# ai-resume-analyzer-automation
-AI-powered Resume Analyzer built with n8n to automate resume screening, extract candidate details, evaluate skills, and generate hiring insights.
 # AI Resume Analyzer Automation
 
-An AI-powered Resume Analyzer built using **n8n workflow automation** to simplify and automate the recruitment screening process.
+An AI-powered Resume Analyzer built using **n8n** to automate the recruitment and resume screening process.
 
-## Project Overview
+## About the Project
 
-This project automates the initial resume screening process using AI. It extracts candidate information from resumes, analyzes skills and experience, compares candidate profiles with job requirements, and generates structured hiring insights.
+This project automates the initial resume screening process using Artificial Intelligence. It extracts candidate information, analyzes skills and experience, and evaluates how well a resume matches a given job description.
 
-## Key Features
+## Features
 
-- Automated resume processing
-- PDF text extraction
-- Candidate information extraction
-- AI-powered skill analysis
-- Experience evaluation
-- Job description matching
-- Candidate scoring and recommendations
-- Google Sheets integration for storing results
-- Email notifications for recruiters
+- Automated Resume Processing
+- PDF Resume Text Extraction
+- Candidate Information Extraction
+- AI-Based Skill Analysis
+- Experience Evaluation
+- Job Description Matching
+- Resume Scoring and Analysis
+- Automated Candidate Data Management
 
 ## Technologies Used
 
 - n8n – Workflow Automation
-- Ollama / AI Model – Resume Analysis
-- PDF Extraction – Resume Text Processing
-- Google Sheets – Candidate Data Storage
+- AI / LLM – Resume Analysis
+- PDF Extractor – Text Extraction
+- Google Sheets – Data Storage
 - Gmail – Email Notifications
 
-## Workflow Process
+## How It Works
 
-1. Receive candidate resume.
-2. Extract text from the PDF file.
-3. Send extracted resume text to the AI model.
-4. Analyze candidate skills, experience, and qualifications.
-5. Compare the resume with the job description.
-6. Generate a structured analysis and matching score.
-7. Store candidate results in Google Sheets.
-8. Notify the recruiter through email.
+1. Candidate submits a resume.
+2. The workflow extracts text from the PDF.
+3. AI analyzes candidate information.
+4. Skills and experience are evaluated.
+5. Resume is compared with job requirements.
+6. Analysis results are generated.
+7. Candidate information is stored automatically.
 
-## Example AI Analysis
+## Workflow Screenshot
 
-The system can generate:
+![AI Resume Analyzer Workflow](screenshots/workflow-overview.png)
 
-- Candidate Name
-- Email Address
-- Technical Skills
-- Work Experience
-- Education
-- Job Match Score
-- Strengths
-- Skill Gaps
-- Hiring Recommendation
+## Download Workflow JSON
 
-## Project Structure
+[Click here to download the n8n Workflow](./resume-analyzer-workflow.json)
 
-```text
-ai-resume-analyzer-automation/
-│
-├── workflow/
-│   └── resume-analyzer-workflow.json
-│
-├── screenshots/
-│   └── workflow-overview.png
-│
-├── README.md
-└── .gitignore
-```
+## Installation & Setup
 
-## Setup Instructions
-
-1. Install or access n8n.
-2. Import the workflow JSON file.
-3. Configure the required AI model credentials or local Ollama connection.
-4. Connect Google Sheets.
-5. Configure Gmail credentials if email notifications are enabled.
-6. Test the workflow using sample resumes.
-7. Activate the workflow.
-
-## Important Note
-
-This project is designed to assist recruiters with initial resume screening. AI-generated scores and recommendations should not be treated as final hiring decisions. Human review is essential.
+1. Download the workflow JSON file.
+2. Open your n8n dashboard.
+3. Import the downloaded JSON workflow.
+4. Configure the required credentials and integrations.
+5. Test the workflow with a sample resume.
+6. Activate the workflow.
 
 ## Future Improvements
 
-- Multiple resume processing
-- Advanced job description matching
-- Candidate ranking dashboard
-- Automated interview scheduling
-- More detailed recruitment analytics
+- Multiple Resume Screening
+- Candidate Ranking System
+- Advanced Job Matching
+- Automated Interview Scheduling
+- Recruitment Analytics Dashboard
 
+## Important Note
 
-Created as an AI and workflow automation portfolio project.
+This project is designed to assist recruiters with initial resume screening. AI-generated scores and recommendations should always be reviewed by a human before making hiring decisions.
 
-**Tools:** n8n | AI | Ollama |
+## Author
+muskan
+Created as an AI and Workflow Automation Portfolio Project.
+
+**Domain:** Artificial Intelligence & Workflow Automation
