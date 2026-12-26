@@ -42,11 +42,6 @@ This project automates the initial resume screening process using Artificial Int
 
 ![Workflow Screenshot 2](Screenshot%202026-12-26%20191908.png)
 
-## Download Workflow
-
-[Download Resume Analyzer Workflow JSON](./resume-analyzer-workflow.json)
-
-
 ## Installation & Setup
 
 1. Download the workflow JSON file.
