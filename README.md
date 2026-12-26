@@ -43,6 +43,7 @@ This project automates the initial resume screening process using Artificial Int
 
 [Click here to download the n8n Workflow](./resume-analyzer-workflow.json)
 
+
 ## Installation & Setup
 
 1. Download the workflow JSON file.
