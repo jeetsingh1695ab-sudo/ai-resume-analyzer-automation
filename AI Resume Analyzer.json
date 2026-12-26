@@ -1,0 +1,235 @@
+{
+  "name": "AI Resume Analyzer",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Resume analyzer",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "email"
+            },
+            {
+              "fieldLabel": "Upload Resume",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {
+          "respondWithOptions": {
+            "values": {}
+          }
+        }
+      },
+      "id": "61a57cf6-b59e-4f89-b23e-30b1e07cfea1",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -1312,
+        0
+      ],
+      "webhookId": "59e7c087-70d7-47f1-809f-82ca95c116ad"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "Upload_Resume",
+        "options": {}
+      },
+      "id": "1e802839-03cd-48a0-a6f4-6adf9a40d973",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb84d910-5e1d-42c0-80ef-6960431a7043",
+              "name": "Data",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e9857c20-9b18-4359-a7f7-94e2b467f54d",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -512,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=This i candidate resume data{{ $json.Data }}     .\nyou are senior HR analyst and ATS evealuation system.\nAnalyze the candidate resume and identfy:\n1. Candiate full name\n2. candidate strenghts\n3. candiate weekness\nRules:\n-basic the analysis strictly on the resume content\n-Do not asume skills not explicitly mentioned\n-if information is missing, mention it is a weekness\n-be factual and unbaised\nAnalyzer an oooutput only valid JSON matching this schema:\n{\n   \"candidate_name\":\"string\",\n   \"strengths\":string\"\n    \"weakness\":string\n}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a helpful analyzer.\nyou must return output that EXACTLY matches the required schema.\nNo explanations. No extra text. No markdown.\nRules:\n-Always return all fields.\n-Use empty string\"\"if value is unknow\n-e empty array[] if list is unknow.\n-Never change field named\n-Never omit fields."
+        }
+      },
+      "id": "0fb8ee8a-b199-4241-9434-1dda9a2cde42",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -176,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.8-flash",
+        "options": {}
+      },
+      "id": "58031e53-8849-4713-b85b-56d5d912501e",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -192,
+        176
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JvpJXpGYVJlrnvc1",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"candidate_name\": \"Jane Doe\", \"strengths\": \"Strong Python skills, 3 years of backend experience\", \"weakness\": \"No cloud certifications mentioned\"}"
+      },
+      "id": "4070a8e1-4cc4-48bb-baa0-3b2f81d9e632",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.email }}",
+        "subject": "=Resume analysis for {{ $json.output.candidate_name }}",
+        "message": "=<p>Hi {{ $('On form submission').item.json.Name }},</p><p>Here is the analysis of your resume.</p><p><b>Candidate name:</b> {{ $json.output.candidate_name }}</p><p><b>Strengths:</b> {{ $json.output.strengths }}</p><p><b>Weaknesses:</b> {{ $json.output.weakness }}</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "92d76423-e32c-4022-8046-a6aa56d6df5e",
+      "name": "Send Analysis Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        16
+      ],
+      "webhookId": "018535cc-92e5-4bad-b63f-fd636a7de937",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WYcdCkbvpm3BSsNX",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Analysis Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "526ccb93-c29e-4449-8b28-b7d1bd4b2079",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5cfd12424634cee52b8297cf148d3450fd2e18b80f14121c1a6c5ae67d808424"
+  },
+  "nodeGroups": [],
+  "id": "NgTPaMj2tOUpaGgr",
+  "tags": []
+}
