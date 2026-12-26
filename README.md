@@ -35,13 +35,16 @@ This project automates the initial resume screening process using Artificial Int
 6. Analysis results are generated.
 7. Candidate information is stored automatically.
 
-## Workflow Screenshot
 
-![AI Resume Analyzer Workflow](screenshots/workflow-overview.png)
+## Workflow Screenshots
 
-## Download Workflow JSON
+![Workflow Screenshot 1](Screenshot%202026-12-26%20191725.png)
 
-[Click here to download the n8n Workflow](./resume-analyzer-workflow.json)
+![Workflow Screenshot 2](Screenshot%202026-12-26%20191908.png)
+
+## Download Workflow
+
+[Download Resume Analyzer Workflow JSON](./resume-analyzer-workflow.json)
 
 
 ## Installation & Setup
